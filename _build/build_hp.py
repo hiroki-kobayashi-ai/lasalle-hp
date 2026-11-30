@@ -76,8 +76,8 @@ def build_index():
     cases = "".join(f'<article class="cs rv" id="{cid}"><img loading="lazy" src="{I}{im}" alt=""><span class="ctg">{tg}</span><h3>{t}</h3>{b}</article>' for cid, im, tg, t, b in case)
     gal = "".join(f'<img loading="lazy" src="{I}{g}" alt="">' for g in ["gallery1.jpg", "gallery.jpg", "gallery2.jpg", "gallery3.jpg"])
     body = f'''
-<section class="mv" style="background-image:url({I}MV.png)"><div class="mvi"><img class="mk" src="{I}logo.png" alt=""><h1 class="vh">ラサール＆パートナーズ株式会社｜信頼と専門性で 成功のパートナーシップを築く</h1>
-<div class="mvb"><a class="ent" href="{CYBER}" target="_blank" rel="noopener" data-ev="mv_houjin"><small>休業・賠償・情報漏えい</small>法人・お店の保険</a><a class="ent" href="#finance" data-ev="mv_finance"><small>銀行に相談する前の整理</small>資金繰り・銀行融資</a><a class="ent" href="{HOKEN}" target="_blank" rel="noopener" data-ev="mv_kojin"><small>医療・がん・認知症・車・家</small>個人・ご家族の保険</a></div><p class="mvn">会社のお金と保険、どちらもご相談いただけます。ご相談は無料です。</p></div></section>
+<section class="mv" style="background-image:url({I}MV.png)"><div class="mvi"><img class="mk" src="{I}logo.png" alt=""><h1 class="vh">ラサール＆パートナーズ株式会社｜全国の経営者へ。会社のお金と保険、AI導入、どれも相談できます。</h1>
+<p class="mvh">全国の経営者へ。<br>会社のお金と保険、AI導入、どれも相談できます。</p><p class="mvs">銀行に相談する前の資金繰り整理から、休業・賠償・情報漏えいへの備え、AIで仕事を軽くするところまで。今、気になっていることからお選びください。</p><div class="mvb"><a class="ent" href="{CYBER}" target="_blank" rel="noopener" data-ev="mv_houjin"><small>休業・賠償・情報漏えい</small>法人・お店の保険</a><a class="ent" href="#finance" data-ev="mv_finance"><small>銀行に相談する前の整理</small>資金繰り・銀行融資</a><a class="ent" href="{HOKEN}" target="_blank" rel="noopener" data-ev="mv_kojin"><small>医療・がん・認知症・車・家</small>個人・ご家族の保険</a><a class="ent" href="#case-ai" data-ev="mv_ai"><small>人を増やす前に、AIに任せる</small>AI導入のご相談</a></div><p class="mvn">ご相談は無料です。LINE・お電話・メールでどうぞ。</p></div></section>
 
 <section class="sec gy" id="work"><div class="w">{ttl("WORK","業務について")}<div class="wks">{work}</div></div></section>
 
