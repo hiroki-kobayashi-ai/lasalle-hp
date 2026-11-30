@@ -28,7 +28,7 @@ def page(fn, title, desc, body, robots="index,follow"):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="{I}MV.png">
 <link rel="icon" href="{I}logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">{ga()}
+<link rel="stylesheet" href="style.css?v=3">{ga()}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"ラサール＆パートナーズ株式会社","url":"https://lasalle2023.com/","telephone":"{TEL}","email":"{MAIL}","address":{{"@type":"PostalAddress","postalCode":"062-0932","addressRegion":"北海道","addressLocality":"札幌市豊平区","streetAddress":"平岸2条5丁目2番19号"}}}}</script>
 </head><body>
 <header class="hd"><a class="logo" href="index.html"><img src="{I}logo-header.png" alt="La Salle &amp; Partners　ラサール＆パートナーズ株式会社"></a>
@@ -106,7 +106,7 @@ def build_index():
 
 <section class="sec bl" id="gallery"><div class="w">{ttl("GALLERY","働く自分をイメージ", True)}</div><div class="gl rv">{gal}</div></section>
 
-<section class="sec" id="column"><div class="w">{ttl("COLUMN","副社長コラム｜資金繰り・銀行融資・補助金")}<p class="ld rv">元・信用金庫支店長の目線で、融資の実情や資金繰り、補助金の話題を週2回ほどお届けします。</p>{col_cards(COLS[:3])}<p class="pl rv"><a href="column/index.html">コラム一覧を見る →</a></p></div></section>
+<section class="sec" id="column"><div class="w">{ttl("COLUMN","コラム｜会社のお金と保険")}<h3 class="chd rv">副社長コラム<small>資金繰り・銀行融資・補助金・業務改善｜元・信用金庫支店長 工藤 克俊</small></h3>{col_cards(COLS[:3])}<h3 class="chd rv">社長の保険コラム「プロは保険のここを見る」<small>代表取締役 小林 弘毅（FP）</small></h3>{ins_cards(load_ins()[:3])}<p class="pl rv"><a href="column/index.html">コラム一覧を見る →</a></p></div></section>
 
 <section class="sec gy" id="company"><div class="w">{ttl("COMPANY","会社概要")}
 <table class="co rv">
@@ -251,6 +251,16 @@ def load_cols():
         cols.append(meta)
     return cols
 
+import json
+def load_ins():
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ins_columns.json"), encoding="utf-8"))
+    except Exception:
+        return []
+
+def ins_cards(items):
+    return '<div class="cls">' + "".join(f'<a class="cl ins rv" href="{html.escape(c["url"])}" target="_blank" rel="noopener"><span class="ctg">{html.escape(c["tag"])}</span><b>{html.escape(c["title"])}</b><time>{c["date"].replace("-", ".")}</time><small>文責：FP 小林 弘毅</small></a>' for c in items) + '</div>'
+
 def col_cards(cols, pre=""):
     return '<div class="cls">' + "".join(f'<a class="cl rv" href="{pre}column/{c["slug"]}.html"><span class="ctg">{html.escape(c["tag"])}</span><b>{html.escape(c["title"])}</b><time>{c["date"].replace("-", ".")}</time></a>' for c in cols) + '</div>'
 
@@ -264,9 +274,10 @@ def build_columns():
 <h2>ほかのコラム</h2>{col_cards([x for x in cols if x["slug"]!=c["slug"]][:4], "../")}</div></section>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{c["title"]}","datePublished":"{c["date"]}","author":{{"@type":"Person","name":"工藤 克俊"}},"publisher":{{"@type":"Organization","name":"ラサール＆パートナーズ株式会社"}}}}</script>'''
         page_sub(f"column/{c['slug']}.html", f"{c['title']}｜副社長コラム｜ラサール＆パートナーズ株式会社", c["desc"], body)
-    idx = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><h1>副社長コラム｜資金繰り・銀行融資・補助金</h1><p>元・信用金庫支店長の目線で、銀行・信用金庫の融資の実情、資金繰り、補助金などの話題を取り上げます。週2回ほど更新します。</p></div></section>
-<section class="sec"><div class="w">{col_cards(cols, "../")}</div></section>'''
-    page_sub("column/index.html", "副社長コラム｜資金繰り・銀行融資・補助金｜ラサール＆パートナーズ株式会社", "元・信用金庫支店長の副社長が、銀行・信用金庫の融資の実情、資金繰り、補助金などを解説するコラム。", idx)
+    idx = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><h1>コラム｜会社のお金と保険</h1><p>元・信用金庫支店長の副社長が書く「資金繰り・融資・業務改善」のコラムと、代表（FP）が書く「保険の仕組み」のコラムです。</p></div></section>
+<section class="sec"><div class="w"><h2 class="chd">副社長コラム<small>資金繰り・銀行融資・補助金・業務改善｜取締役副社長 工藤 克俊（元・信用金庫支店長）</small></h2>{col_cards(cols, "../")}
+<h2 class="chd" id="hoken">社長の保険コラム「プロは保険のここを見る」<small>保険の仕組みと落とし穴｜代表取締役 小林 弘毅（FP）</small></h2>{ins_cards(load_ins())}<p class="pl"><a href="https://hoken.lasalle2023.com/column/?src=lsp_hp" target="_blank" rel="noopener">保険コラムの一覧を見る →</a></p></div></section>'''
+    page_sub("column/index.html", "コラム｜資金繰り・銀行融資・保険｜ラサール＆パートナーズ株式会社", "元・信用金庫支店長の副社長による資金繰り・融資・業務改善のコラムと、代表（FP）による保険の仕組みのコラム。", idx)
     return cols
 
 def page_sub(fn, title, desc, body):
