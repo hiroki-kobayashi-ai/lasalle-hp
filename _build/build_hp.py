@@ -225,7 +225,7 @@ f.addEventListener("submit",function(e){{e.preventDefault();var t=f.type.options
 
 import glob
 COLDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "columns")
-COLUMN_BY = "文：ラサール＆パートナーズ 副社長コラム編集部"
+COLUMN_BY = "文：取締役副社長 工藤 克俊（元・信用金庫支店長）"
 
 def md2html(t):
     out, ul = [], False
@@ -262,7 +262,7 @@ def build_columns():
 <section class="sec doc art"><div class="w">{md2html(c["body"])}
 <div class="cbox"><b>資金繰り・融資のご相談</b><p>元・信用金庫支店長の副社長が、決算書と資金繰りを一緒に確認します。ご相談は無料です。</p><a class="bt" href="../contact.html?type=finance">資金繰り・融資の相談をする</a><a class="bt ln" href="{LINE}" target="_blank" rel="noopener" data-ev="line_column">LINEで相談</a></div>
 <h2>ほかのコラム</h2>{col_cards([x for x in cols if x["slug"]!=c["slug"]][:4], "../")}</div></section>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{c["title"]}","datePublished":"{c["date"]}","publisher":{{"@type":"Organization","name":"ラサール＆パートナーズ株式会社"}}}}</script>'''
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{c["title"]}","datePublished":"{c["date"]}","author":{{"@type":"Person","name":"工藤 克俊"}},"publisher":{{"@type":"Organization","name":"ラサール＆パートナーズ株式会社"}}}}</script>'''
         page_sub(f"column/{c['slug']}.html", f"{c['title']}｜副社長コラム｜ラサール＆パートナーズ株式会社", c["desc"], body)
     idx = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><h1>副社長コラム｜資金繰り・銀行融資・補助金</h1><p>元・信用金庫支店長の目線で、銀行・信用金庫の融資の実情、資金繰り、補助金などの話題を取り上げます。週2回ほど更新します。</p></div></section>
 <section class="sec"><div class="w">{col_cards(cols, "../")}</div></section>'''
