@@ -33,13 +33,13 @@ def page(fn, title, desc, body, robots="index,follow"):
 </head><body>
 <header class="hd"><a class="logo" href="index.html"><img src="{I}logo-header.png" alt="La Salle &amp; Partners　ラサール＆パートナーズ株式会社"></a>
 <input type="checkbox" id="mn"><label for="mn" class="mnb" aria-label="メニュー"><i></i></label>
-<nav class="nv"><a href="index.html#work">業務</a><a href="index.html#finance">資金繰り・融資</a><a href="index.html#insurance">保険</a><a href="index.html#case-ai">AI導入</a><a href="column/index.html">コラム</a><a href="index.html#case">ケース</a><a href="index.html#company">会社概要</a><a href="policy.html">勧誘方針等</a></nav>
+<nav class="nv"><a href="index.html#work">業務</a><a href="index.html#finance">資金繰り・融資</a><a href="index.html#insurance">保険</a><a href="index.html#case-ai">AI導入</a><a href="column/index.html">コラム</a><a href="index.html#case">ケース</a><a href="index.html#company">会社概要</a><a href="policy.html">勧誘方針等</a><a href="https://kobayashijuku.co.jp/tools/?src=lsp_hp" target="_blank" rel="noopener">無料ツール集</a></nav>
 <a class="tl" href="{TELH}" data-ev="tel">TEL:{TEL}</a><a class="ct" href="contact.html">CONTACT</a></header>
 <main>{body}</main>
 <footer class="ft"><div class="w">
 <div class="fl"><img src="{I}logo-footer.png" alt="" onerror="this.style.display='none'"><b>ラサール＆パートナーズ株式会社</b>〒062-0932<br>北海道札幌市豊平区平岸2条5丁目2番19号<br>TEL：<a href="{TELH}">{TEL}</a><br>MAIL：<a href="mailto:{MAIL}">{MAIL}</a></div>
 <div class="fn"><a href="index.html#work">業務について</a><a href="index.html#finance">資金繰り・融資相談</a><a href="index.html#insurance">保険のご相談</a><a href="index.html#case">ケーススタディ</a><a href="index.html#company">会社概要</a><a href="contact.html">お問い合わせ</a></div>
-<div class="fn"><a href="policy.html">勧誘方針・お客さま本位の業務運営</a><a href="policy.html#privacy">個人情報の取り扱い</a><a href="policy.html#companies">取扱保険会社</a><a href="policy.pdf" target="_blank" rel="noopener">勧誘方針等（PDF）</a><a href="{KJ}" target="_blank" rel="noopener">グループ会社：有限会社小林塾</a></div>
+<div class="fn"><a href="policy.html">勧誘方針・お客さま本位の業務運営</a><a href="policy.html#privacy">個人情報の取り扱い</a><a href="policy.html#companies">取扱保険会社</a><a href="policy.pdf" target="_blank" rel="noopener">勧誘方針等（PDF）</a><a href="{KJ}" target="_blank" rel="noopener">グループ会社：有限会社小林塾</a><a href="https://kobayashijuku.co.jp/tools/?src=lsp_hp" target="_blank" rel="noopener">無料ツール集（小林塾）</a></div>
 </div><p class="cp">©La Salle ＆ Partners All Rights Reserved.</p></footer>
 <a class="fx" href="{LINE}" target="_blank" rel="noopener" data-ev="line">LINEで相談</a>
 <script>document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-ev]");if(a&&window.gtag)gtag("event",a.getAttribute("data-ev"),{{transport_type:"beacon",page:"lasalle_hp"}});}},true);
@@ -288,11 +288,16 @@ def page_sub(fn, title, desc, body):
     h = h.replace('url(img/', 'url(../img/')
     open(pth, "w", encoding="utf-8").write(h)
 
+# 2026-12-04 配信停止の確認ページ（メール・フォームの短いリンクの行き先）。上＝無料ツール集（小林塾）、下＝配信停止。小林塾HPの stop/ と同じ形
+STOP_HTML = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex,nofollow"><title>配信停止の確認｜ラサール＆パートナーズ株式会社</title>\n<style>body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;background:#F6F4EF;color:#121C30;line-height:1.8}\n.b{max-width:460px;margin:48px auto;padding:0 18px}.c{background:#fff;border:1px solid #E4E6EB;border-radius:16px;padding:28px 24px}\n.co{font-size:13px;color:#6B7485;margin:0}h1{font-size:20px;margin:4px 0 6px}.k{font-size:14px;color:#6B7485;margin:0 0 22px;word-break:break-all}\n.o{display:block;text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:12px;color:inherit;border:1.5px solid #E4E6EB;background:#fff;width:100%;box-sizing:border-box;text-align:left;font:inherit;cursor:pointer}\n.o b{display:block;font-size:16px}.o span{font-size:13px;color:#6B7485}.o1{border-color:#D2582E;background:#FDF3EC}.o1 b{color:#D2582E}\n.n{font-size:12px;color:#6B7485;margin:14px 0 0}.e{display:none;color:#A32D2D;font-size:14px}</style></head><body>\n<div class="b"><div class="c"><p class="co">ラサール＆パートナーズ株式会社</p><h1>どちらにしますか？</h1><p class="k" id="k"></p>\n<a class="o o1" href="https://kobayashijuku.co.jp/tools/?src=stop_ls"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など28本。見本画面をご覧いただけます</span></a>\n<button class="o" id="stop" type="button"><b>② 今後のご案内を停止する</b><span>押すと配信停止の受付が完了します</span></button>\n<p class="e" id="e">リンクが正しくありません。お手数ですが、このメールに「配信停止」とご返信ください。</p>\n<p class="n">配信停止は②を1回押すだけで完了します。</p></div></div>\n<script>(function(){var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";\nif(!k||!/^[0-9a-f]{10}$/.test(s)){document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}\ndocument.getElementById("k").textContent="対象："+k;\ndocument.getElementById("stop").onclick=function(){location.href="https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec?n=ls&k="+encodeURIComponent(k)+"&s="+s;};})();</script>\n</body></html>'
+
 def build_seo(cols):
     urls = ["", "policy.html", "contact.html", "column/index.html"] + [f"column/{c['slug']}.html" for c in cols]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>https://lasalle2023.com/{u}</loc></url>" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: https://lasalle2023.com/sitemap.xml\n")
+    os.makedirs(os.path.join(ROOT, "stop"), exist_ok=True)
+    open(os.path.join(ROOT, "stop", "index.html"), "w", encoding="utf-8").write(STOP_HTML)
     os.makedirs(os.path.join(ROOT, "contact"), exist_ok=True)
     open(os.path.join(ROOT, "contact", "index.html"), "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://lasalle2023.com/contact.html"><script>location.replace("../contact.html"+location.search)</script><meta http-equiv="refresh" content="0;url=../contact.html"><a href="../contact.html">お問い合わせページへ</a>')
 
