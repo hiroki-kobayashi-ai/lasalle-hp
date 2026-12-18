@@ -45,7 +45,7 @@ def page(fn, title, desc, body, robots="index,follow"):
 <script>document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("[data-ev]");if(a&&window.gtag)gtag("event",a.getAttribute("data-ev"),{{transport_type:"beacon",page:"lasalle_hp"}});}},true);
 var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("in");io.unobserve(x.target)}}}})}},{{rootMargin:"0px 0px -8% 0px"}});document.querySelectorAll(".rv").forEach(function(e){{io.observe(e)}});</script>
 </body></html>'''
-    open(os.path.join(ROOT, fn), "w", encoding="utf-8").write(h)
+    _publish_page(os.path.join(ROOT, fn), h)
 
 def ttl(en, ja, light=False):
     return f'<div class="tt{" lt" if light else ""} rv"><h2>{en}</h2><p>{ja}</p></div>'
@@ -286,7 +286,7 @@ def page_sub(fn, title, desc, body):
     h = open(pth, encoding="utf-8").read()
     h = re.sub(r'(href|src)="(?!https?:|#|mailto:|tel:|\.\./|data:)([^"]+)"', lambda m: f'{m.group(1)}="../{m.group(2)}"', h)
     h = h.replace('url(img/', 'url(../img/')
-    open(pth, "w", encoding="utf-8").write(h)
+    _publish_page(pth, h)
 
 # 2026-12-04 配信停止の確認ページ（メール・フォームの短いリンクの行き先）。上＝無料ツール集（小林塾）、下＝配信停止。小林塾HPの stop/ と同じ形
 STOP_HTML = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex,nofollow"><title>配信停止の確認｜ラサール＆パートナーズ株式会社</title>\n<style>body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;background:#F6F4EF;color:#121C30;line-height:1.8}\n.b{max-width:460px;margin:48px auto;padding:0 18px}.c{background:#fff;border:1px solid #E4E6EB;border-radius:16px;padding:28px 24px}\n.co{font-size:13px;color:#6B7485;margin:0}h1{font-size:20px;margin:4px 0 6px}.k{font-size:14px;color:#6B7485;margin:0 0 22px;word-break:break-all}\n.o{display:block;text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:12px;color:inherit;border:1.5px solid #E4E6EB;background:#fff;width:100%;box-sizing:border-box;text-align:left;font:inherit;cursor:pointer}\n.o b{display:block;font-size:16px}.o span{font-size:13px;color:#6B7485}.o1{border-color:#D2582E;background:#FDF3EC}.o1 b{color:#D2582E}\n.n{font-size:12px;color:#6B7485;margin:14px 0 0}.e{display:none;color:#A32D2D;font-size:14px}</style></head><body>\n<div class="b"><div class="c"><p class="co">ラサール＆パートナーズ株式会社</p><h1>どちらにしますか？</h1><p class="k" id="k"></p>\n<a class="o o1" href="https://kobayashijuku.co.jp/tools/?src=stop_ls"><b>① 無料のツール集を見る</b><span>集客・経理・申告・給与・補助金・保険・相続など約30本。見本画面をご覧いただけます</span></a>\n<button class="o" id="stop" type="button"><b>② 今後のご案内を停止する</b><span>押すと配信停止の受付が完了します</span></button>\n<p class="e" id="e">リンクが正しくありません。お手数ですが、このメールに「配信停止」とご返信ください。</p>\n<p class="n">配信停止は②を1回押すだけで完了します。</p></div></div>\n<script>(function(){var q=new URLSearchParams(location.search),k=q.get("k")||"",s=q.get("s")||"";\nif(!k||!/^[0-9a-f]{10}$/.test(s)){document.getElementById("e").style.display="block";document.getElementById("stop").style.display="none";return;}\ndocument.getElementById("k").textContent="対象："+k;\ndocument.getElementById("stop").onclick=function(){location.href="https://script.google.com/macros/s/AKfycbzv9s1SZk8yDh6ub-DyRQD8i3nqAfpp2yr6ncIVzJKxEb3aEyWbxVALZEN5mT9CF15eTA/exec?n=ls&k="+encodeURIComponent(k).replace(/%40/g,"@")+"&s="+s;};})();</script>\n</body></html>'
@@ -300,6 +300,44 @@ def build_seo(cols):
     open(os.path.join(ROOT, "stop", "index.html"), "w", encoding="utf-8").write(STOP_HTML)
     os.makedirs(os.path.join(ROOT, "contact"), exist_ok=True)
     open(os.path.join(ROOT, "contact", "index.html"), "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://lasalle2023.com/contact.html"><script>location.replace("../contact.html"+location.search)</script><meta http-equiv="refresh" content="0;url=../contact.html"><a href="../contact.html">お問い合わせページへ</a>')
+
+# Preserve the published design while continuing to refresh the original feeds.
+def _publish_page(path, new_html):
+    from pathlib import Path
+    import re
+    path = Path(path)
+    if not path.is_file():
+        path.write_text(new_html, encoding="utf-8")
+        return
+    live = path.read_text(encoding="utf-8")
+    if 'name="site-edition"' not in live:
+        path.write_text(new_html, encoding="utf-8")
+        return
+    # Only tag the parts that are updated from news and column data.
+    def blocks(s, tag, cls):
+        for m in re.finditer('<'+tag+r'\s+class="'+cls+r'"[^>]*>', s):
+            level = 1
+            for x in re.finditer(r'</?'+tag+r'(?:\s[^>]*)?>', s[m.end():]):
+                level += (-1 if x[0][1]=='/' else 1)
+                if not level:
+                    yield m.end(),m.end()+x.start()
+                    break
+    for tag, cls in [('div','cols'), ('div','cls'), ('ul','news'), ('div','taglist'), ('div','ig-grid')]:
+        for (a,b),(c,d) in reversed(list(zip(blocks(live,tag,cls),blocks(new_html,tag,cls)))):
+            part = new_html[c:d]
+            if not part.strip():continue
+            # Only replace the auto-generated region on an actual feed change.
+            def key(s):
+                return (re.findall(r'(?:href|src|data-tag)="([^"]*)"',s),re.sub(r'\s+','',''.join(re.split(r'<[^>]*>',s))))
+            if cls == 'cols':
+                links = lambda body: re.findall(r'<a\b[^>]*?href="([^"]+)"',body)
+                if links(live[a:b])==links(part): continue
+                approved = {links(card)[0]:card for card in re.findall(r'<a\b[^>]*>.*?</a>',live[a:b],re.S) if links(card)}
+                part = re.sub(r'<a\b[^>]*>.*?</a>',lambda m:approved.get((links(m[0])or[''])[0],m[0]),part,flags=re.S)
+            if key(live[a:b]) != key(part):
+                live = live[:a]+part+live[b:]
+    if live != path.read_text(encoding="utf-8"):
+        path.write_text(live, encoding="utf-8")
 
 if __name__ == "__main__":
     cols = build_columns(); COLS[:] = cols; build_index(); build_policy(); build_contact(); build_seo(cols)
