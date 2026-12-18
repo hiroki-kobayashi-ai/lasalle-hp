@@ -11,7 +11,7 @@ body .bizEvidence .bizSource a{display:inline;color:inherit;font:inherit;padding
 body .bizEvidence .bizSource a:hover{color:var(--naval)}
 body .bizEvidence .bizSource a:after,body .bizEvidence .bizPlot:before,body .bizEvidence .bizPlot:after{display:none}
 body .bizEvidence .bizRow{display:grid;grid-template-columns:max-content 1fr max-content;gap:15px;align-items:center;margin:15px 0;padding:0;color:var(--naval);font-size:clamp(15px,1.22vw,18px);font-weight:650;line-height:1.4}
-body .bizEvidence .bizRow span:first-child{width:5.2em}
+body .bizEvidence .bizRow>span:first-child{width:5.2em}
 body .bizEvidence .bizRow .bizRail{display:block;height:18px;background:#e1e9eb;border-radius:0;overflow:hidden}
 body .bizEvidence .bizBar{display:block;height:100%;background:var(--naval)}
 body .bizEvidence .bizRow:last-child .bizBar{background:var(--ocher)}
@@ -31,4 +31,20 @@ body .bizEvidence.bizWork{margin-top:26px}
 body .bizEvidence.bizWork .bizSpace{width:92%;padding:38px 0}
 body .bizEvidence.bizWork .bizCharts{gap:5%}
 @media(max-width:920px){body .bizEvidence .bizCharts,body .bizEvidence.bizOne .bizSpace{display:block}body .bizEvidence .bizPlot+.bizPlot{margin-top:34px}body .bizEvidence .bizFoot,body .bizEvidence.bizOne .bizFoot{display:block;margin-top:22px}body .bizEvidence .bizFoot a{display:inline-block;margin-top:10px}body .bizEvidence.bizWork .bizSpace{width:94%}}
-@media(max-width:560px){body .bizEvidence .bizRow{gap:9px;font-size:14px}body .bizEvidence .bizRow span:first-child{width:5em}body .bizEvidence .bizNum{font-size:16px;min-width:4.85em}body .bizEvidence .bizRow .bizRail{height:15px}body .bizEvidence .bizSource{font-size:12px}body .bizEvidence .bizPlot figcaption{font-size:19px}body .bizEvidence .bizLine text{font-size:17px}body .bizEvidence .bizLine .year{font-size:15px}}
+@media(max-width:560px){body .bizEvidence .bizRow{gap:9px;font-size:14px}body .bizEvidence .bizRow>span:first-child{width:5.55em;white-space:nowrap}body .bizEvidence .bizNum{font-size:16px;min-width:4.85em}body .bizEvidence .bizRow .bizRail{height:15px}body .bizEvidence .bizSource{font-size:12px}body .bizEvidence .bizPlot figcaption{font-size:19px}body .bizEvidence .bizLine text{font-size:17px}body .bizEvidence .bizLine .year{font-size:15px}}
+
+.bizEvidence{scroll-margin-top:105px}body .bizEvidence .bizRow>span:first-child{white-space:nowrap;letter-spacing:0}
+body .bizEvidence .bizRail .barm1{width:49.2000%}
+body .bizEvidence .bizRail .barm2{width:63.7000%}
+body .bizEvidence .bizRail .barm3{width:24.9000%}
+body .bizEvidence .bizRail .barm4{width:51.2000%}
+body .bizEvidence .bizRail .barm5{width:57.3000%}
+body .bizEvidence .bizRail .barm6{width:71.1257%}
+body .bizEvidence .bizRail .barm7{width:89.5643%}
+body .bizEvidence .bizRail .barm8{width:96.0143%}
+body .bizEvidence .bizRail .barm9{width:90.0091%}
+body .bizEvidence .bizRail .barm10{width:93.2818%}
+body .bizEvidence .bizRail .barm11{width:90.2857%}
+body .bizEvidence .bizRail .barm12{width:95.7143%}
+body .bizEvidence .bizRail .barm19{width:90.6000%}
+body .bizEvidence .bizRail .barm20{width:34.0000%}
