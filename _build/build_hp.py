@@ -114,7 +114,7 @@ def build_index():
 <tr><th>代表取締役</th><td>小林 弘毅</td></tr>
 <tr><th>取締役副社長</th><td>工藤 克俊（元・信用金庫支店長）</td></tr>
 <tr><th>所在地</th><td>〒062-0932 北海道札幌市豊平区平岸2条5丁目2番19号</td></tr>
-<tr><th>TEL</th><td><a href="{TELH}">{TEL}</a>（月曜日〜金曜日 9時〜18時）</td></tr>
+<tr><th>TEL</th><td><a href="{TELH}">{TEL}</a>（平日10時〜16時。土日・祝日を除く）</td></tr>
 <tr><th>MAIL</th><td><a href="mailto:{MAIL}">{MAIL}</a></td></tr>
 <tr><th>業務内容</th><td>財務・経理コンサルティング（資金調達支援、資金繰り・融資相談、経営者保証の取り外し、財務体質改善、記帳代行）<br>事業承継コンサルティング（M&amp;A、相続対策、不動産活用）<br>営業コンサルティング（営業力アップ、業務改善）<br>中小企業へのAI導入支援（グループ会社 有限会社小林塾がお引き受け）<br>保険代理店（生命保険・損害保険）<br>WEB制作（求人・集客支援）：グループ会社 有限会社小林塾と連携</td></tr>
 <tr><th>取扱保険会社</th><td>生命保険：エヌエヌ生命保険／オリックス生命保険／アクサ生命保険／マニュライフ生命保険／第一ネオ生命／メットライフ生命保険／日本生命保険／はなさく生命保険<br>損害保険：損害保険ジャパン／あいおいニッセイ同和損害保険<br><a href="policy.html#companies">比較推奨販売の方針はこちら</a></td></tr>
@@ -196,7 +196,7 @@ def build_policy():
 <p>当社は、反社会的勢力とは一切の関係を持たず、不当な要求には毅然として対応し、これを拒絶します。必要に応じて警察や弁護士等の外部専門機関と連携し、組織として対応します。</p>
 
 <h2 id="madoguchi">ご意見・ご相談・苦情の窓口</h2>
-<p><b>当社の窓口</b><br>ラサール＆パートナーズ株式会社<br>電話 {TEL}（月曜日〜金曜日 9時〜18時）<br>メール {MAIL}<br>LINEでも受け付けています。<br>ご契約内容や保険金・給付金のお支払いについては、ご契約の保険会社の窓口にもご相談いただけます。</p>
+<p><b>当社の窓口</b><br>ラサール＆パートナーズ株式会社<br>電話 {TEL}（平日10時〜16時。土日・祝日を除く）<br>メール {MAIL}<br>LINEでも受け付けています。<br>ご契約内容や保険金・給付金のお支払いについては、ご契約の保険会社の窓口にもご相談いただけます。</p>
 <p><b>保険業界の相談窓口（指定紛争解決機関）</b><br>保険会社との間で問題が解決しない場合は、次の窓口をご利用いただけます。<br>生命保険：一般社団法人 生命保険協会「生命保険相談所」　電話 03-3286-2648（月曜日〜金曜日 9時〜17時、祝日・年末年始を除く）<br>損害保険：一般社団法人 日本損害保険協会「そんぽADRセンター」　電話 03-4332-5241（月曜日〜金曜日 9時15分〜17時、祝日・休日・年末年始を除く）</p>
 </div></section>'''
     page("policy.html", "勧誘方針・お客さま本位の業務運営・個人情報の取り扱い｜ラサール＆パートナーズ株式会社", "ラサール＆パートナーズ株式会社の勧誘方針、お客さま本位の業務運営に関する宣言、取扱保険会社・比較推奨販売の方針、プライバシーポリシー、苦情窓口。", body)
@@ -206,7 +206,7 @@ def build_contact():
 <section class="sub"><div class="w"><p class="en">CONTACT</p><h1>お問い合わせ</h1><p>ご相談は無料です。いちばん気軽なLINE、またはお電話・メールでどうぞ。</p></div></section>
 <section class="sec"><div class="w"><div class="cts">
 <div class="cc ln rv"><h3>LINE</h3><p>友だち追加して、ひとことメッセージを送ってください。保険・資金繰り、どちらのご相談も受け付けています。</p><a class="bt ln" href="{LINE}" target="_blank" rel="noopener" data-ev="line">LINEで相談する</a></div>
-<div class="cc rv"><h3>お電話</h3><p>月曜日〜金曜日 9時〜18時。出られないときは折り返しご連絡します。</p><a class="big" href="{TELH}" data-ev="tel">{TEL}</a></div>
+<div class="cc rv"><h3>お電話</h3><p>平日10時〜16時（土日・祝日を除く）。出られないときは折り返しご連絡します。</p><a class="big" href="{TELH}" data-ev="tel">{TEL}</a></div>
 <div class="cc rv"><h3>メール</h3><p>下のフォームに入力すると、メールソフトが開いて内容が入った状態になります。</p><a class="big s" href="mailto:{MAIL}">{MAIL}</a></div>
 </div>
 <form class="fm rv" id="fm"><h3>メールでのお問い合わせ</h3>
@@ -270,7 +270,7 @@ def build_columns():
     for c in cols:
         body = f'''<section class="sub"><div class="w"><p class="en">COLUMN</p><p class="bc"><a href="../index.html">トップ</a> ／ <a href="index.html">副社長コラム</a></p><h1>{html.escape(c["title"])}</h1><p class="meta"><time>{c["date"].replace("-", ".")}</time>　{html.escape(c["tag"])}　{COLUMN_BY}</p></div></section>
 <section class="sec doc art"><div class="w">{md2html(c["body"])}
-<div class="cbox"><b>資金繰り・融資のご相談</b><p>元・信用金庫支店長の副社長が、決算書と資金繰りを一緒に確認します。ご相談は無料です。</p><a class="bt" href="../contact.html?type=finance">資金繰り・融資の相談をする</a><a class="bt ln" href="{LINE}" target="_blank" rel="noopener" data-ev="line_column">LINEで相談</a></div>
+<div class="cbox"><b>資金繰り・融資のご相談</b><p>元・信用金庫支店長の副社長が、決算書と資金繰りを一緒に確認します。最初のご相談は無料です。</p><a class="bt" href="../contact.html?type=finance">資金繰り・融資の相談をする</a><a class="bt ln" href="{LINE}" target="_blank" rel="noopener" data-ev="line_column">LINEで相談</a></div>
 <h2>ほかのコラム</h2>{col_cards([x for x in cols if x["slug"]!=c["slug"]][:4], "../")}</div></section>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{c["title"]}","datePublished":"{c["date"]}","author":{{"@type":"Person","name":"工藤 克俊"}},"publisher":{{"@type":"Organization","name":"ラサール＆パートナーズ株式会社"}}}}</script>'''
         page_sub(f"column/{c['slug']}.html", f"{c['title']}｜副社長コラム｜ラサール＆パートナーズ株式会社", c["desc"], body)
